@@ -8,24 +8,131 @@
   </head>
   <body>
     <main class="card" aria-label="Counter">
-      <h1 class="title">Simple Counter</h1>
+      <header class="topbar">
+        <h1 class="title">Counter</h1>
+        <div class="topbar-actions">
+          <button
+            id="sound-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle tap sound"
+            aria-pressed="true"
+            title="Tap sound"
+          >
+            Sound: On
+          </button>
+          <button
+            id="vibrate-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle phone vibration"
+            aria-pressed="true"
+            title="Phone vibration"
+          >
+            Vibrate: On
+          </button>
+          <button
+            id="theme-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Switch color theme"
+            title="Toggle light/dark theme"
+          >
+            Theme
+          </button>
+        </div>
+      </header>
+
+      <section class="counter-bar" aria-label="Manage counters">
+        <select id="counter-select" class="counter-select" aria-label="Active counter"></select>
+        <button id="add-counter-btn" class="chip-btn" type="button" title="Add counter">+ New</button>
+        <button id="rename-counter-btn" class="chip-btn" type="button" title="Rename counter">Rename</button>
+        <button id="delete-counter-btn" class="chip-btn chip-danger" type="button" title="Delete counter">Delete</button>
+      </section>
+
+      <form id="name-form" class="inline-form" hidden>
+        <input
+          id="name-input"
+          class="text-input"
+          type="text"
+          maxlength="32"
+          placeholder="Counter name"
+          aria-label="Counter name"
+          required
+        />
+        <button class="chip-btn chip-primary" type="submit">Save</button>
+        <button id="name-cancel-btn" class="chip-btn" type="button">Cancel</button>
+      </form>
 
       <p id="count" class="count" aria-live="polite">0</p>
+
+      <section id="goal-progress-wrap" class="goal-progress-wrap" hidden>
+        <div class="goal-progress-header">
+          <span id="goal-status" class="goal-status">0 / 100</span>
+          <span id="goal-percent" class="goal-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
 
       <div class="controls">
         <button id="decrement-btn" class="btn btn-secondary" type="button" aria-label="Decrease count">
           &minus;
-        </button>
-        <button id="reset-btn" class="btn btn-muted" type="button">
-          Reset
         </button>
         <button id="increment-btn" class="btn btn-primary" type="button" aria-label="Increase count">
           +
         </button>
       </div>
 
+      <div class="secondary-controls">
+        <button id="undo-btn" class="btn btn-muted btn-small" type="button" disabled>
+          Undo
+        </button>
+        <button id="reset-btn" class="btn btn-muted btn-small" type="button" disabled>
+          Reset
+        </button>
+      </div>
+
+      <section class="settings-grid" aria-label="Step and goal settings">
+        <div class="setting-row">
+          <span class="setting-label">Step</span>
+          <div class="step-options">
+            <button class="chip-btn step-preset" type="button" data-step="1">+1</button>
+            <button class="chip-btn step-preset" type="button" data-step="5">+5</button>
+            <button class="chip-btn step-preset" type="button" data-step="10">+10</button>
+            <input
+              id="custom-step-input"
+              class="num-input"
+              type="number"
+              min="1"
+              max="999999"
+              step="1"
+              aria-label="Custom step size"
+              title="Custom step size"
+            />
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label class="setting-label" for="goal-input">Goal</label>
+          <div class="goal-controls">
+            <input
+              id="goal-input"
+              class="num-input num-input-wide"
+              type="number"
+              min="1"
+              max="999999999"
+              step="1"
+              placeholder="Optional target"
+            />
+            <button id="clear-goal-btn" class="chip-btn" type="button" hidden>Clear</button>
+          </div>
+        </div>
+      </section>
+
       <p class="hint">
-        Shortcuts: <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> to count, <kbd>R</kbd> to reset. Saved automatically in your browser.
+        Shortcuts: <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> count, <kbd>Z</kbd> undo, <kbd>R</kbd> reset. Saved in your browser.
       </p>
     </main>
 
